@@ -3,14 +3,15 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 // Phase 0 — Spike B: Send one PDF page to cloud Gemini and get structured chunk JSON
+// Uses Firebase AI Logic (cloud Gemini) for extraction
 
 import SwiftUI
-import FirebaseAI
+import FirebaseAILogic
 import UniformTypeIdentifiers
 
 /// A chunk extracted from a PDF page
 struct ExtractedChunk: Codable, Identifiable {
-    var id: String { title + String(pageNumber) }
+    var id: String { "\(pageNumber)-\(chunkIndex)" }
     let title: String
     let content: String
     let pageNumber: Int
@@ -38,19 +39,28 @@ struct SpikeBView: View {
         NavigationStack {
             List {
                 Section("PDF Source") {
-                    if selectedPDFData != nil {
+                    if let pdfData = selectedPDFData {
                         HStack {
                             Image(systemName: "doc.fill")
                                 .foregroundStyle(.blue)
                             Text(selectedFileName)
                             Spacer()
-                            Text("\(selectedPDFData!.count / 1024) KB")
+                            Text("\(pdfData.count / 1024) KB")
                                 .foregroundStyle(.secondary)
                                 .font(.caption)
                         }
+                        
+                        Button("Change PDF", role: .destructive) {
+                            selectedPDFData = nil
+                            selectedFileName = ""
+                            extractedChunks = []
+                            rawJSON = ""
+                        }
                     } else {
-                        Button("Select PDF") {
+                        Button {
                             showFilePicker = true
+                        } label: {
+                            Label("Select PDF", systemImage: "doc.badge.plus")
                         }
                     }
                 }
@@ -162,10 +172,11 @@ struct SpikeBView: View {
         rawJSON = ""
         
         do {
-            let ai = FirebaseAI.firebaseAI()
+            // Use Firebase AI Logic cloud model for extraction
+            let ai = FirebaseAI.firebaseAI(backend: .googleAI())
             let model = ai.generativeModel(modelName: "gemini-2.5-flash")
             
-            let prompt = """
+            let extractionPrompt = """
             You are a study material processor. Analyze this PDF page and extract structured chunks for a student's study app.
             
             For each distinct concept, definition, formula, or key point on this page, create a chunk with:
@@ -195,14 +206,14 @@ struct SpikeBView: View {
             
             // Send PDF as inline data
             let result = try await model.generateContent(
-                ModelContent.Part.data(mimetype: "application/pdf", pdfData),
-                ModelContent.Part.text(prompt)
+                InlineDataPart(data: pdfData, mimeType: "application/pdf"),
+                TextPart(extractionPrompt)
             )
             
             if let text = result.text {
                 rawJSON = text
                 
-                // Parse the JSON
+                // Parse the JSON — strip code fences if present
                 let cleaned = text
                     .replacingOccurrences(of: "```json", with: "")
                     .replacingOccurrences(of: "```", with: "")

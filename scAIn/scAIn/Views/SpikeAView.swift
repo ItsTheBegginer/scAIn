@@ -3,10 +3,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 // Phase 0 — Spike A: On-device model with hand-chunked text
-// Goal: Ask 10 questions against hand-chunked textbook content on-device
+// Uses Apple FoundationModels LanguageModelSession for local inference
 
 import SwiftUI
-import FirebaseAI
+import FoundationModels
 
 /// Hand-chunked sample text simulating scanned notes
 struct SampleChunk: Identifiable {
@@ -54,13 +54,30 @@ struct SpikeAView: View {
         "What does the coefficient of friction relate?"
     ]
     
-    @State private var results: [(question: String, answer: String, success: Bool)] = []
+    struct SpikeResult: Identifiable {
+        let id = UUID()
+        let question: String
+        let answer: String
+        let success: Bool
+    }
+    
+    @State private var results: [SpikeResult] = []
     @State private var isRunning = false
     @State private var currentIndex = 0
+    @State private var onDeviceAvailable: Bool = false
     
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    HStack {
+                        Image(systemName: onDeviceAvailable ? "checkmark.circle.fill" : "xmark.circle.fill")
+                            .foregroundStyle(onDeviceAvailable ? .green : .red)
+                        Text(onDeviceAvailable ? "On-device model ready" : "On-device model unavailable")
+                            .font(.subheadline)
+                    }
+                }
+                
                 Section("Source Chunks (\(Self.sampleChunks.count))") {
                     ForEach(Self.sampleChunks) { chunk in
                         VStack(alignment: .leading, spacing: 4) {
@@ -74,16 +91,25 @@ struct SpikeAView: View {
                     if results.isEmpty && !isRunning {
                         Text("Tap Run to start the spike").foregroundStyle(.secondary)
                     }
-                    ForEach(Array(results.enumerated()), id: \.offset) { index, result in
+                    if isRunning {
+                        HStack {
+                            ProgressView()
+                            Text("Running Q\(currentIndex + 1) of \(Self.spikeQuestions.count)…")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    ForEach(results) { result in
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
                                 Image(systemName: result.success ? "checkmark.circle.fill" : "xmark.circle.fill")
                                     .foregroundStyle(result.success ? .green : .red)
-                                Text("Q\(index + 1)")
-                                    .font(.caption.weight(.bold))
+                                Text(result.question)
+                                    .font(.subheadline.weight(.medium))
                             }
-                            Text(result.question).font(.subheadline.weight(.medium))
-                            Text(result.answer).font(.caption).foregroundStyle(.secondary).lineLimit(3)
+                            Text(result.answer)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(4)
                         }
                         .padding(.vertical, 2)
                     }
@@ -95,8 +121,11 @@ struct SpikeAView: View {
                     Button(isRunning ? "Running…" : "Run Spike") {
                         Task { await runSpike() }
                     }
-                    .disabled(isRunning)
+                    .disabled(isRunning || !onDeviceAvailable)
                 }
+            }
+            .task {
+                onDeviceAvailable = SystemLanguageModel.default.isAvailable
             }
         }
     }
@@ -125,22 +154,19 @@ struct SpikeAView: View {
         results = []
         currentIndex = 0
         
-        let ai = FirebaseAI.firebaseAI()
-        let model = ai.generativeModel(
-            modelName: "gemini-2.5-flash",
-            location: .onDevice
-        )
+        // Use on-device Foundation Model via LanguageModelSession
+        let session = LanguageModelSession()
         
         for (index, question) in Self.spikeQuestions.enumerated() {
             currentIndex = index
             let prompt = buildPrompt(question: question)
             
             do {
-                let result = try await model.generateContent(prompt)
-                let answer = result.text ?? "No response"
-                results.append((question: question, answer: answer, success: true))
+                let result = try await session.respond(to: prompt)
+                let answer = result.content
+                results.append(SpikeResult(question: question, answer: answer, success: true))
             } catch {
-                results.append((question: question, answer: "Error: \(error.localizedDescription)", success: false))
+                results.append(SpikeResult(question: question, answer: "Error: \(error.localizedDescription)", success: false))
             }
         }
         

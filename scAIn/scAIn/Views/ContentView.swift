@@ -2,26 +2,31 @@
 // scAIn
 //
 // SPDX-License-Identifier: Apache-2.0
-// Phase 0: Tab-based navigation to access all spike views
+// Main Navigation Shell hosting Library, Ask, and Settings
 
 import SwiftUI
 
 @available(iOS 26.0, *)
-struct ContentView: View {
-    var body: some View {
+public struct ContentView: View {
+    public init() {}
+    
+    public var body: some View {
         TabView {
-            Tab("Hello", systemImage: "hand.wave") {
-                HelloHybridView()
+            Tab("Library", systemImage: "books.vertical.fill") {
+                LibraryView()
             }
             
-            Tab("Spike A", systemImage: "brain") {
-                SpikeAView()
+            Tab("Ask", systemImage: "sparkles") {
+                NavigationStack {
+                    AskView(notebookTitle: "Physics 101: Mechanics")
+                }
             }
             
-            Tab("Spike B", systemImage: "doc.text.magnifyingglass") {
-                SpikeBView()
+            Tab("Settings", systemImage: "gearshape.fill") {
+                SettingsView()
             }
         }
+        .tint(Theme.Colors.primary)
     }
 }
 

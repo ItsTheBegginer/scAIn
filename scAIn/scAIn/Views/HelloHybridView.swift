@@ -3,12 +3,14 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 // Phase 0: Hello Hybrid — demonstrates on-device vs cloud model routing
+// Uses Apple FoundationModels + Firebase AI Logic unified LanguageModel protocol
 
 import SwiftUI
-import FirebaseAI
+import FoundationModels
+import FirebaseAILogic
 
 /// Which model produced the answer
-enum ModelSource: String {
+public enum ModelSource: String, Sendable {
     case onDevice = "On-Device"
     case cloud = "Cloud"
     case none = "—"
@@ -23,7 +25,9 @@ struct HelloHybridView: View {
     @State private var errorMessage: String?
     
     // On-device availability
-    @State private var onDeviceAvailable: Bool = false
+    private var onDeviceAvailable: Bool {
+        SystemLanguageModel.default.isAvailable
+    }
     
     var body: some View {
         NavigationStack {
@@ -56,9 +60,6 @@ struct HelloHybridView: View {
                     modelBadge
                 }
             }
-        }
-        .task {
-            checkOnDeviceAvailability()
         }
     }
     
@@ -176,21 +177,6 @@ struct HelloHybridView: View {
     
     // MARK: - Logic
     
-    private func checkOnDeviceAvailability() {
-        // Check if Apple Intelligence / Foundation Models are available
-        if #available(iOS 26.0, *) {
-            // The on-device model availability check via Firebase AI Logic
-            let model = FirebaseAI.firebaseAI().generativeModel(
-                modelName: "gemini-2.5-flash",
-                location: .onDevice
-            )
-            // For now, check a simpler heuristic — we'll refine in Spike A
-            onDeviceAvailable = true // Will be validated on physical device
-        } else {
-            onDeviceAvailable = false
-        }
-    }
-    
     private func askOnDevice() async {
         isLoading = true
         errorMessage = nil
@@ -198,14 +184,10 @@ struct HelloHybridView: View {
         modelSource = .onDevice
         
         do {
-            let ai = FirebaseAI.firebaseAI()
-            let model = ai.generativeModel(
-                modelName: "gemini-2.5-flash",
-                location: .onDevice
-            )
-            
-            let result = try await model.generateContent(prompt)
-            response = result.text ?? "No response generated."
+            // Use Apple's on-device Foundation Model via LanguageModelSession
+            let session = LanguageModelSession()
+            let result = try await session.respond(to: prompt)
+            response = result.content
             modelSource = .onDevice
         } catch {
             errorMessage = "On-device error: \(error.localizedDescription)"
@@ -222,7 +204,8 @@ struct HelloHybridView: View {
         modelSource = .cloud
         
         do {
-            let ai = FirebaseAI.firebaseAI()
+            // Use Firebase AI Logic cloud model via LanguageModel protocol
+            let ai = FirebaseAI.firebaseAI(backend: .googleAI())
             let model = ai.generativeModel(modelName: "gemini-2.5-flash")
             
             let result = try await model.generateContent(prompt)

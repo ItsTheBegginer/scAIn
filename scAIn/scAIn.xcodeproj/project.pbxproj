@@ -7,25 +7,60 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03B95093D88266B705EFAB71 /* BM25Retriever.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8263DDC2581F8582603B5A9 /* BM25Retriever.swift */; };
+		03FAD27F18F7DC71D393C25C /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B80889F2383112A860DBDAC /* MockData.swift */; };
+		0A6B0F00320484FF6D7177E9 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE0B96FC958A6E2593ED9EB /* LibraryView.swift */; };
 		18D5BF33F98CCBE1720A8B02 /* HelloHybridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91672B852A1CE4D37F552B32 /* HelloHybridView.swift */; };
+		294CA8F36E829AAD9D1EF127 /* IngestionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D571EB934C751DBD830ABC /* IngestionService.swift */; };
 		338BE93523EA8FC3EA0FFB44 /* scAInApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F87805004504B264ABB738D6 /* scAInApp.swift */; };
+		36B0771BDFB32E134E2C436B /* SourceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9038DCC272698D7341A7505 /* SourceDetailView.swift */; };
+		3775653E1C2488FEE689D416 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = DF8A39D7BD517EB9CD04A2BF /* FirebaseRemoteConfig */; };
 		3F15DB38F745186A48191762 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9AF21A255BB80738AC8FE595 /* FirebaseCore */; };
-		74C0DB3C60DA5B432EB878DC /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = 1D7EEB9F9602D60C3853EE9E /* FirebaseAI */; };
+		42F3F21C4500BB2C68D54244 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99831C5D0514F94AD3590AB4 /* Theme.swift */; };
+		4C1D000B5E99DDE8E48C8137 /* HybridRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E9C981B035A746A7115E30 /* HybridRouter.swift */; };
+		5A9EDEE6CD0729BB5B4E58F2 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A48FF6288F8FF3A7D068319 /* Components.swift */; };
+		74213C03E46C2F33E46AABD5 /* AskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6EE4EF47C8C39BD8F7C21E7 /* AskView.swift */; };
+		74C0DB3C60DA5B432EB878DC /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = 516B1D20ADD7A9F04F0D4F7F /* FirebaseAILogic */; };
+		7CBDD26B710C56AC791F8846 /* Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCA301A67B334C5EBC81D5E8 /* Schema.swift */; };
 		9AF5D72512CFC0715BC41FD5 /* SpikeBView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E50A686BAC6F8547787F255 /* SpikeBView.swift */; };
 		A297E695033F748BF4C52D46 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 318368CB1A33B74CED30FA8A /* FirebaseAppCheck */; };
+		B1C2324AB64BE3D1FCD1E785 /* DocumentScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1742F3F20A0C2AE367A6794F /* DocumentScannerView.swift */; };
 		B714DA3DCF9F2CD357094A74 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C077EAC0DE2015D481CA3938 /* Assets.xcassets */; };
+		CB1FA91539A94E37BAD9EABD /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D66501AAA9D393DFDD517D0 /* Haptics.swift */; };
+		D7C3B55D3A04BA687A2272AD /* NotebookDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4599F896620493DC6CA49014 /* NotebookDetailView.swift */; };
 		DD9637FD64807F0DD416F29A /* SpikeAView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 911F12D8C67FD3232A029AF8 /* SpikeAView.swift */; };
+		E646C916CFA3AEFB4B5B3340 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2E6904323007BD6B6BA6407 /* SettingsView.swift */; };
+		E7D19271DA46BB922B37796B /* DocumentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D831660325FB4781843D3FFD /* DocumentDetailView.swift */; };
 		E93F9593E85D11248FA902E5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947E5570169664BEA30582A8 /* ContentView.swift */; };
+		EAA752227A593AA13ED38B8E /* RemoteConfigManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83559C45A8F270B4C5F8D4DD /* RemoteConfigManager.swift */; };
+		F082E5C5B573F070A6655115 /* ChunkReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CC2AF58D3C57D278F5876D /* ChunkReviewView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0D66501AAA9D393DFDD517D0 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		0E50A686BAC6F8547787F255 /* SpikeBView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeBView.swift; sourceTree = "<group>"; };
+		1742F3F20A0C2AE367A6794F /* DocumentScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentScannerView.swift; sourceTree = "<group>"; };
 		297F0B07C96C7EA835C136AE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3F1FD54B3D0B884002AED059 /* scAIn.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = scAIn.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4599F896620493DC6CA49014 /* NotebookDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotebookDetailView.swift; sourceTree = "<group>"; };
+		4AE0B96FC958A6E2593ED9EB /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		51E9C981B035A746A7115E30 /* HybridRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HybridRouter.swift; sourceTree = "<group>"; };
+		83559C45A8F270B4C5F8D4DD /* RemoteConfigManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteConfigManager.swift; sourceTree = "<group>"; };
 		911F12D8C67FD3232A029AF8 /* SpikeAView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeAView.swift; sourceTree = "<group>"; };
 		91672B852A1CE4D37F552B32 /* HelloHybridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelloHybridView.swift; sourceTree = "<group>"; };
 		947E5570169664BEA30582A8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		99831C5D0514F94AD3590AB4 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		9A48FF6288F8FF3A7D068319 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		9B80889F2383112A860DBDAC /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		A6EE4EF47C8C39BD8F7C21E7 /* AskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskView.swift; sourceTree = "<group>"; };
+		B1CC2AF58D3C57D278F5876D /* ChunkReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChunkReviewView.swift; sourceTree = "<group>"; };
+		B2E6904323007BD6B6BA6407 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BCA301A67B334C5EBC81D5E8 /* Schema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Schema.swift; sourceTree = "<group>"; };
 		C077EAC0DE2015D481CA3938 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C9038DCC272698D7341A7505 /* SourceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceDetailView.swift; sourceTree = "<group>"; };
+		D8263DDC2581F8582603B5A9 /* BM25Retriever.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BM25Retriever.swift; sourceTree = "<group>"; };
+		D831660325FB4781843D3FFD /* DocumentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentDetailView.swift; sourceTree = "<group>"; };
+		E3D571EB934C751DBD830ABC /* IngestionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngestionService.swift; sourceTree = "<group>"; };
 		F87805004504B264ABB738D6 /* scAInApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = scAInApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -34,9 +69,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				74C0DB3C60DA5B432EB878DC /* FirebaseAI in Frameworks */,
+				74C0DB3C60DA5B432EB878DC /* FirebaseAILogic in Frameworks */,
 				A297E695033F748BF4C52D46 /* FirebaseAppCheck in Frameworks */,
 				3F15DB38F745186A48191762 /* FirebaseCore in Frameworks */,
+				3775653E1C2488FEE689D416 /* FirebaseRemoteConfig in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -46,6 +82,12 @@
 		1E7C427FD649BC7A3C29BB7F /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				D8263DDC2581F8582603B5A9 /* BM25Retriever.swift */,
+				1742F3F20A0C2AE367A6794F /* DocumentScannerView.swift */,
+				0D66501AAA9D393DFDD517D0 /* Haptics.swift */,
+				51E9C981B035A746A7115E30 /* HybridRouter.swift */,
+				E3D571EB934C751DBD830ABC /* IngestionService.swift */,
+				83559C45A8F270B4C5F8D4DD /* RemoteConfigManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -68,6 +110,7 @@
 		59A865BF94EB3B2C7513D031 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				BCA301A67B334C5EBC81D5E8 /* Schema.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -97,10 +140,20 @@
 		D30EB7CADE61BE0B6378E3D6 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				A6EE4EF47C8C39BD8F7C21E7 /* AskView.swift */,
+				B1CC2AF58D3C57D278F5876D /* ChunkReviewView.swift */,
+				9A48FF6288F8FF3A7D068319 /* Components.swift */,
 				947E5570169664BEA30582A8 /* ContentView.swift */,
+				D831660325FB4781843D3FFD /* DocumentDetailView.swift */,
 				91672B852A1CE4D37F552B32 /* HelloHybridView.swift */,
+				4AE0B96FC958A6E2593ED9EB /* LibraryView.swift */,
+				9B80889F2383112A860DBDAC /* MockData.swift */,
+				4599F896620493DC6CA49014 /* NotebookDetailView.swift */,
+				B2E6904323007BD6B6BA6407 /* SettingsView.swift */,
+				C9038DCC272698D7341A7505 /* SourceDetailView.swift */,
 				911F12D8C67FD3232A029AF8 /* SpikeAView.swift */,
 				0E50A686BAC6F8547787F255 /* SpikeBView.swift */,
+				99831C5D0514F94AD3590AB4 /* Theme.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -122,9 +175,10 @@
 			);
 			name = scAIn;
 			packageProductDependencies = (
-				1D7EEB9F9602D60C3853EE9E /* FirebaseAI */,
+				516B1D20ADD7A9F04F0D4F7F /* FirebaseAILogic */,
 				318368CB1A33B74CED30FA8A /* FirebaseAppCheck */,
 				9AF21A255BB80738AC8FE595 /* FirebaseCore */,
+				DF8A39D7BD517EB9CD04A2BF /* FirebaseRemoteConfig */,
 			);
 			productName = scAIn;
 			productReference = 3F1FD54B3D0B884002AED059 /* scAIn.app */;
@@ -183,10 +237,27 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				74213C03E46C2F33E46AABD5 /* AskView.swift in Sources */,
+				03B95093D88266B705EFAB71 /* BM25Retriever.swift in Sources */,
+				F082E5C5B573F070A6655115 /* ChunkReviewView.swift in Sources */,
+				5A9EDEE6CD0729BB5B4E58F2 /* Components.swift in Sources */,
 				E93F9593E85D11248FA902E5 /* ContentView.swift in Sources */,
+				E7D19271DA46BB922B37796B /* DocumentDetailView.swift in Sources */,
+				B1C2324AB64BE3D1FCD1E785 /* DocumentScannerView.swift in Sources */,
+				CB1FA91539A94E37BAD9EABD /* Haptics.swift in Sources */,
 				18D5BF33F98CCBE1720A8B02 /* HelloHybridView.swift in Sources */,
+				4C1D000B5E99DDE8E48C8137 /* HybridRouter.swift in Sources */,
+				294CA8F36E829AAD9D1EF127 /* IngestionService.swift in Sources */,
+				0A6B0F00320484FF6D7177E9 /* LibraryView.swift in Sources */,
+				03FAD27F18F7DC71D393C25C /* MockData.swift in Sources */,
+				D7C3B55D3A04BA687A2272AD /* NotebookDetailView.swift in Sources */,
+				EAA752227A593AA13ED38B8E /* RemoteConfigManager.swift in Sources */,
+				7CBDD26B710C56AC791F8846 /* Schema.swift in Sources */,
+				E646C916CFA3AEFB4B5B3340 /* SettingsView.swift in Sources */,
+				36B0771BDFB32E134E2C436B /* SourceDetailView.swift in Sources */,
 				DD9637FD64807F0DD416F29A /* SpikeAView.swift in Sources */,
 				9AF5D72512CFC0715BC41FD5 /* SpikeBView.swift in Sources */,
+				42F3F21C4500BB2C68D54244 /* Theme.swift in Sources */,
 				338BE93523EA8FC3EA0FFB44 /* scAInApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -394,20 +465,25 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		1D7EEB9F9602D60C3853EE9E /* FirebaseAI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 1F52979FC2D9692BEC6E630D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAI;
-		};
 		318368CB1A33B74CED30FA8A /* FirebaseAppCheck */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 1F52979FC2D9692BEC6E630D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAppCheck;
 		};
+		516B1D20ADD7A9F04F0D4F7F /* FirebaseAILogic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1F52979FC2D9692BEC6E630D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAILogic;
+		};
 		9AF21A255BB80738AC8FE595 /* FirebaseCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 1F52979FC2D9692BEC6E630D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCore;
+		};
+		DF8A39D7BD517EB9CD04A2BF /* FirebaseRemoteConfig */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1F52979FC2D9692BEC6E630D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseRemoteConfig;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -34,11 +34,13 @@ targets:
         ENABLE_PREVIEWS: "YES"
     dependencies:
       - package: FirebaseSDK
-        product: FirebaseAI
+        product: FirebaseAILogic
       - package: FirebaseSDK
         product: FirebaseAppCheck
       - package: FirebaseSDK
         product: FirebaseCore
+      - package: FirebaseSDK
+        product: FirebaseRemoteConfig
     info:
       path: scAIn/Info.plist
       properties:
