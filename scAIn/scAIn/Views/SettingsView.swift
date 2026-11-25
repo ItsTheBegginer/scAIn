@@ -29,7 +29,7 @@ public struct SettingsView: View {
                     HStack {
                         Text("Cloud Fallback Model")
                         Spacer()
-                        Text("gemini-2.5-flash")
+                        Text(RemoteConfigManager.shared.cloudModelName)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }

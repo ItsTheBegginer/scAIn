@@ -174,7 +174,7 @@ struct SpikeBView: View {
         do {
             // Use Firebase AI Logic cloud model for extraction
             let ai = FirebaseAI.firebaseAI(backend: .googleAI())
-            let model = ai.generativeModel(modelName: "gemini-2.5-flash")
+            let model = ai.generativeModel(modelName: "gemini-3.8-flash")
             
             let extractionPrompt = """
             You are a study material processor. Analyze this PDF page and extract structured chunks for a student's study app.

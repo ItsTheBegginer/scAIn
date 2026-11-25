@@ -184,13 +184,25 @@ struct HelloHybridView: View {
         modelSource = .onDevice
         
         do {
-            // Use Apple's on-device Foundation Model via LanguageModelSession
-            let session = LanguageModelSession()
+            // Uses Firebase AI Logic's HybridModel with SystemLanguageModel as primary and Gemini as secondary
+            let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+            let systemModel = FirebaseAI.SystemLanguageModel.default
+            let cloudModel = ai.geminiModel(name: RemoteConfigManager.shared.cloudModelName)
+            
+            let hybridModel = HybridModel(primary: systemModel, secondary: cloudModel)
+            let session = ai.generativeModelSession(model: hybridModel)
+            
             let result = try await session.respond(to: prompt)
             response = result.content
-            modelSource = .onDevice
+            
+            // Check modelVersion from rawResponse to verify which model answered
+            if result.rawResponse.modelVersion == systemModel._modelName {
+                modelSource = .onDevice
+            } else {
+                modelSource = .cloud
+            }
         } catch {
-            errorMessage = "On-device error: \(error.localizedDescription)"
+            errorMessage = "On-device inference error: \(error.localizedDescription)"
             modelSource = .none
         }
         
@@ -204,12 +216,13 @@ struct HelloHybridView: View {
         modelSource = .cloud
         
         do {
-            // Use Firebase AI Logic cloud model via LanguageModel protocol
+            // Explicit cloud generation using Firebase AI Logic
             let ai = FirebaseAI.firebaseAI(backend: .googleAI())
-            let model = ai.generativeModel(modelName: "gemini-2.5-flash")
+            let cloudModel = ai.geminiModel(name: RemoteConfigManager.shared.cloudModelName)
+            let session = ai.generativeModelSession(model: cloudModel)
             
-            let result = try await model.generateContent(prompt)
-            response = result.text ?? "No response generated."
+            let result = try await session.respond(to: prompt)
+            response = result.content
             modelSource = .cloud
         } catch {
             errorMessage = "Cloud error: \(error.localizedDescription)"

@@ -3,10 +3,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 // Phase 0 — Spike A: On-device model with hand-chunked text
-// Uses Apple FoundationModels LanguageModelSession for local inference
+// Uses Firebase AI Logic's HybridModel with SystemLanguageModel.default primary
 
 import SwiftUI
-import FoundationModels
+import FirebaseAILogic
 
 /// Hand-chunked sample text simulating scanned notes
 struct SampleChunk: Identifiable {
@@ -59,6 +59,7 @@ struct SpikeAView: View {
         let question: String
         let answer: String
         let success: Bool
+        let modelUsed: String
     }
     
     @State private var results: [SpikeResult] = []
@@ -73,7 +74,7 @@ struct SpikeAView: View {
                     HStack {
                         Image(systemName: onDeviceAvailable ? "checkmark.circle.fill" : "xmark.circle.fill")
                             .foregroundStyle(onDeviceAvailable ? .green : .red)
-                        Text(onDeviceAvailable ? "On-device model ready" : "On-device model unavailable")
+                        Text(onDeviceAvailable ? "Firebase AI Logic (On-device ready)" : "On-device unavailable (Hybrid fallback active)")
                             .font(.subheadline)
                     }
                 }
@@ -105,6 +106,14 @@ struct SpikeAView: View {
                                     .foregroundStyle(result.success ? .green : .red)
                                 Text(result.question)
                                     .font(.subheadline.weight(.medium))
+                                Spacer()
+                                Text(result.modelUsed)
+                                    .font(.caption2.weight(.bold))
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(Color.blue.opacity(0.15))
+                                    .foregroundStyle(.blue)
+                                    .clipShape(Capsule())
                             }
                             Text(result.answer)
                                 .font(.caption)
@@ -121,11 +130,11 @@ struct SpikeAView: View {
                     Button(isRunning ? "Running…" : "Run Spike") {
                         Task { await runSpike() }
                     }
-                    .disabled(isRunning || !onDeviceAvailable)
+                    .disabled(isRunning)
                 }
             }
             .task {
-                onDeviceAvailable = SystemLanguageModel.default.isAvailable
+                onDeviceAvailable = FirebaseAI.SystemLanguageModel.default.isAvailable
             }
         }
     }
@@ -154,8 +163,12 @@ struct SpikeAView: View {
         results = []
         currentIndex = 0
         
-        // Use on-device Foundation Model via LanguageModelSession
-        let session = LanguageModelSession()
+        // Execute through Firebase AI Logic's HybridModel and GenerativeModelSession
+        let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+        let systemModel = FirebaseAI.SystemLanguageModel.default
+        let cloudModel = ai.geminiModel(name: RemoteConfigManager.shared.cloudModelName)
+        let hybridModel = HybridModel(primary: systemModel, secondary: cloudModel)
+        let session = ai.generativeModelSession(model: hybridModel)
         
         for (index, question) in Self.spikeQuestions.enumerated() {
             currentIndex = index
@@ -164,9 +177,10 @@ struct SpikeAView: View {
             do {
                 let result = try await session.respond(to: prompt)
                 let answer = result.content
-                results.append(SpikeResult(question: question, answer: answer, success: true))
+                let modelTag = (result.rawResponse.modelVersion == systemModel._modelName) ? "On-Device" : "Cloud Fallback"
+                results.append(SpikeResult(question: question, answer: answer, success: true, modelUsed: modelTag))
             } catch {
-                results.append(SpikeResult(question: question, answer: "Error: \(error.localizedDescription)", success: false))
+                results.append(SpikeResult(question: question, answer: "Error: \(error.localizedDescription)", success: false, modelUsed: "Failed"))
             }
         }
         

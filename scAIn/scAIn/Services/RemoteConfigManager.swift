@@ -14,7 +14,7 @@ public final class RemoteConfigManager: @unchecked Sendable {
     
     // Default bundled parameters
     public var cloudModelName: String {
-        remoteConfig.configValue(forKey: "cloud_model_name").stringValue ?? "gemini-2.5-flash"
+        remoteConfig.configValue(forKey: "cloud_model_name").stringValue ?? "gemini-3.8-flash"
     }
     
     public var maxChunkCount: Int {
@@ -42,7 +42,7 @@ public final class RemoteConfigManager: @unchecked Sendable {
         self.remoteConfig.configSettings = settings
         
         let defaults: [String: NSObject] = [
-            "cloud_model_name": "gemini-2.5-flash" as NSObject,
+            "cloud_model_name": "gemini-3.8-flash" as NSObject,
             "max_chunk_count": 3 as NSObject,
             "routing_confidence_threshold": 0.6 as NSObject,
             "cloud_kill_switch": false as NSObject

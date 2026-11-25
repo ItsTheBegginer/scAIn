@@ -67,7 +67,8 @@ public final class IngestionService: Sendable {
     /// Calls Firebase AI Logic Cloud Gemini to extract structured chunks from a single page PDF
     public func extractStructuredChunks(pagePDFData: Data, pageNumber: Int) async throws -> ExtractedPageResult {
         let ai = FirebaseAI.firebaseAI(backend: .googleAI())
-        let model = ai.generativeModel(modelName: "gemini-2.5-flash")
+        let modelName = RemoteConfigManager.shared.cloudModelName
+        let model = ai.generativeModel(modelName: modelName)
         
         let prompt = """
         You are a study material processor. Analyze this study page and extract discrete, structured chunks.
