@@ -6,6 +6,7 @@
 
 import SwiftUI
 import SwiftData
+import FirebaseAILogic
 
 public struct AskView: View {
     public var notebook: Notebook?
@@ -172,9 +173,28 @@ public struct AskView: View {
             } catch {
                 await MainActor.run {
                     self.isThinking = false
+                    
+                    var detailedError = error.localizedDescription
+                    if let genError = error as? GenerateContentError {
+                        switch genError {
+                        case .internalError(let underlying):
+                            detailedError = "\(underlying.localizedDescription)"
+                            let ns = underlying as NSError
+                            if let reason = ns.localizedFailureReason {
+                                detailedError += " (\(reason))"
+                            }
+                        case .promptBlocked(let resp):
+                            detailedError = "Prompt blocked by safety filter: \(resp.promptFeedback?.blockReason?.rawValue ?? "Unknown")"
+                        case .promptImageContentError(let underlying):
+                            detailedError = "Image format error: \(underlying.localizedDescription)"
+                        case .responseStoppedEarly(let reason, _):
+                            detailedError = "Generation stopped early: \(reason.rawValue)"
+                        }
+                    }
+                    
                     self.messages.append(MockMessage(
                         isUser: false,
-                        text: "Error grounding response: \(error.localizedDescription)",
+                        text: "Error: \(detailedError)",
                         sourceModel: .none,
                         sourceTitles: [],
                         pageNumber: 0

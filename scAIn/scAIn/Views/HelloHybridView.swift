@@ -202,7 +202,11 @@ struct HelloHybridView: View {
                 modelSource = .cloud
             }
         } catch {
-            errorMessage = "On-device inference error: \(error.localizedDescription)"
+            var msg = error.localizedDescription
+            if let genError = error as? GenerateContentError, case .internalError(let underlying) = genError {
+                msg = underlying.localizedDescription
+            }
+            errorMessage = "On-device inference error: \(msg)"
             modelSource = .none
         }
         
